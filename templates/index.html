@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Scraper</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        
+        <div class="header">
+            <h1>📧 Email Scraper</h1>
+            <p>Enter a website URL to extract all email addresses from it</p>
+        </div>
+
+        <div class="form-card">
+            <form action="/scrape" method="POST">
+                <div class="input-group">
+                    <input type="url" name="url" placeholder="https://example.com"
+                    value="{{ url or '' }}" 
+                    required>
+                    <button type="submit">Scrape</button>
+                </div>
+            </form>
+        </div>
+
+        {% if emails is defined %}
+        <div class="results-card">
+            {% if emails %}
+                <div class="results-header">
+                    <h2>✅ Found {{ emails|length }} email(s)</h2>
+                    <div class="download-buttons">
+                        <a href="/download/txt" class="btn btn-txt">⬇ TXT</a>
+                        <a href="/download/json" class="btn btn-json">⬇ JSON</a>
+                        <a href="/download/csv" class="btn btn-csv">⬇ CSV</a>
+                    </div>
+                </div>
+
+                <ul class="email-list">
+                    {% for email in emails %}
+                        <li>{{ email }}</li>
+                    {% endfor %}    
+                </ul>
+            {% else %}  
+                <div class="no-results">
+                    <p>⚠️ No emails found on that page.</p>
+                </div>
+            {% endif %}    
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
